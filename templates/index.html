@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>展会资料生成器</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Internal Workflow Tool</p>
+        <h1>展会资料自动生成器</h1>
+        <p class="summary">
+          填写一个展会的基础信息后，系统会自动联网补全“展会基本信息”“主要展品范围”“参展原因和必要性”，
+          并输出一份中文 Word 资料文件。预算、人员、收益等章节保留空表格，方便后续内部补填。
+        </p>
+      </section>
+
+      <section class="panel">
+        {% if error %}
+        <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('generate') }}" class="form">
+          <div class="grid">
+            <label>
+              <span>展会名称</span>
+              <input type="text" name="name" value="{{ form_data.get('name', '') }}" placeholder="例如：GEO Connect Asia" required>
+            </label>
+
+            <label>
+              <span>官网或参考链接</span>
+              <input type="url" name="official_url" value="{{ form_data.get('official_url', '') }}" placeholder="https://example.com">
+            </label>
+
+            <label>
+              <span>国家</span>
+              <input type="text" name="country" value="{{ form_data.get('country', '') }}" placeholder="例如：新加坡">
+            </label>
+
+            <label>
+              <span>城市</span>
+              <input type="text" name="city" value="{{ form_data.get('city', '') }}" placeholder="例如：新加坡">
+            </label>
+
+            <label>
+              <span>已知时间</span>
+              <input type="text" name="date_hint" value="{{ form_data.get('date_hint', '') }}" placeholder="例如：2026年3月31日至4月1日">
+            </label>
+
+            <label>
+              <span>已知主办方</span>
+              <input type="text" name="organizer_hint" value="{{ form_data.get('organizer_hint', '') }}" placeholder="可留空">
+            </label>
+          </div>
+
+          <label class="notes">
+            <span>内部备注</span>
+            <textarea name="notes" rows="5" placeholder="这里可写审批时自己需要记住的信息；不会自动写入联网章节。">{{ form_data.get('notes', '') }}</textarea>
+          </label>
+
+          <button type="submit">生成 Word 资料</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

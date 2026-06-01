@@ -1,4 +1,12 @@
 __pycache__/
 *.pyc
+
 generated/
+outputs/
+
 .streamlit/secrets.toml
+
+.venv/
+venv/
+
+.env
